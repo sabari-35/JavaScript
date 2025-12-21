@@ -2,7 +2,10 @@
 //var-(functional scope as well as global statemnt)
 function fnc(){
     if(true){
-        var mem = "i am an functional variable";
+       if(true == 1){
+         var mem = "i am an functional variable";
+        console.log(mem);
+       }
         console.log(mem);
     }
     console.log(mem);
@@ -33,7 +36,36 @@ function blck3(){
     if(true){
         console.log(vari3);// can be accessed
     }
-    console.log(vari3);// can be accessed
+    console.log(vari3);// can be accessed 
 }
 blck3();
+
+//Global scope 
+var glb = "I am global variable!";
+let blc = "I am let-block variable";
+const blc2 = "I am const-block variable";
+
+// console.log(window.glb); // will through error in terminal should render in the UI only
+// console.log(window.blc);// only var has an access globally // defaultly it will be undefined
+// console.log(window.blc2); // let,const are accessable only inside the block// defaultly it will be undefined
+
+
+var test1 = 10;
+let test2 = 20;
+const test3 = 30;
+function GlobalTest(){
+    var test1 = 100;
+    let test2 = 200;
+    const test3 = 300;
+    function innerTest(){
+        var test1 = 1000;
+        let test2 = 2000;
+        const test3 = 3000;
+        console.log(test1+test2+test3);
+    }
+    innerTest();
+    console.log(test1+test2+test3);
+}
+GlobalTest();
+console.log(test1+test2+test3);
 
